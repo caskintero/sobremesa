@@ -32,13 +32,13 @@ backend/src
 
 Business failures return a `Result`. They do not throw. `andThen` continues only when the previous step succeeded. Controllers turn that result into HTTP:
 
-| Code | Status |
-| --- | --- |
-| validation | 400 |
-| not_found | 404 |
-| conflict | 409 |
-| provider | 502 |
-| timeout | 504 |
+| Code       | Status |
+| ---------- | ------ |
+| validation | 400    |
+| not_found  | 404    |
+| conflict   | 409    |
+| provider   | 502    |
+| timeout    | 504    |
 
 A declined card is a completed payment. The API responds 200 with `status: DECLINED` and does not change stock.
 
@@ -93,21 +93,21 @@ Interactive docs: [http://localhost:3000/docs](http://localhost:3000/docs)
 
 Postman: `postman/sobremesa.postman_collection.json`
 
-| Method | Path | Role |
-| --- | --- | --- |
-| GET | `/api/catalog` | Products plus the fee schedule |
-| GET | `/api/products` | Stock |
-| GET | `/api/products/:id` | One product |
-| GET | `/api/policies` | Contract links the buyer must accept |
-| POST | `/api/customers` | Buyer contact |
-| GET | `/api/customers/:id` | Read a buyer |
-| POST | `/api/deliveries` | Delivery address |
-| PATCH | `/api/deliveries/:id` | Correct a pending address |
-| GET | `/api/deliveries` | List deliveries |
-| POST | `/api/transactions` | Create a pending transaction and its number |
-| POST | `/api/transactions/:id/payments` | Tokenize the card, charge, assign delivery, update stock |
-| GET | `/api/transactions/:id` | Read the result. A pending charge is synced once |
-| GET | `/api/health` | Database check |
+| Method | Path                             | Role                                                     |
+| ------ | -------------------------------- | -------------------------------------------------------- |
+| GET    | `/api/catalog`                   | Products plus the fee schedule                           |
+| GET    | `/api/products`                  | Stock                                                    |
+| GET    | `/api/products/:id`              | One product                                              |
+| GET    | `/api/policies`                  | Contract links the buyer must accept                     |
+| POST   | `/api/customers`                 | Buyer contact                                            |
+| GET    | `/api/customers/:id`             | Read a buyer                                             |
+| POST   | `/api/deliveries`                | Delivery address                                         |
+| PATCH  | `/api/deliveries/:id`            | Correct a pending address                                |
+| GET    | `/api/deliveries`                | List deliveries                                          |
+| POST   | `/api/transactions`              | Create a pending transaction and its number              |
+| POST   | `/api/transactions/:id/payments` | Tokenize the card, charge, assign delivery, update stock |
+| GET    | `/api/transactions/:id`          | Read the result. A pending charge is synced once         |
+| GET    | `/api/health`                    | Database check                                           |
 
 The private key stays on the server. The browser sends the card once, on the pay call.
 
@@ -133,7 +133,7 @@ The shop is at [http://localhost:5173](http://localhost:5173). The API is at [ht
 
 ## Deploy
 
-Published app: paste the CloudFront URL here after the first deploy.
+Published app: https://d2ltazvxeowdk3.cloudfront.net
 
 The shop and the API share one HTTPS address. CloudFront serves the site from S3 and forwards `/api` and `/docs` to the API. Postgres runs on RDS. The API process is Node. The shapes are the free-tier ones: `t3.micro`, `db.t4g.micro`, and 20 GB. Create it in `us-east-2`, because the organization denies EC2 in `us-east-1`.
 
@@ -145,21 +145,21 @@ Jest, with an 80% threshold on statements, branches, functions and lines.
 
 Backend:
 
-| | |
-| --- | --- |
+|            |        |
+| ---------- | ------ |
 | Statements | 97.24% |
-| Branches | 87.77% |
-| Functions | 100% |
-| Lines | 100% |
+| Branches   | 87.77% |
+| Functions  | 100%   |
+| Lines      | 100%   |
 
 Frontend:
 
-| | |
-| --- | --- |
+|            |        |
+| ---------- | ------ |
 | Statements | 95.19% |
-| Branches | 88.34% |
-| Functions | 92% |
-| Lines | 96.65% |
+| Branches   | 88.34% |
+| Functions  | 92%    |
+| Lines      | 96.65% |
 
 `npm test` runs both. Bootstrap files `main.ts` and `app.module.ts` are wiring and are outside the backend coverage set.
 
