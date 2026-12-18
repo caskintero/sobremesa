@@ -276,9 +276,9 @@ export class CheckoutFacade {
 
   private async waitForFinal(first: Charge): Promise<Result<Charge>> {
     let current = first
-    for (let attempt = 0; attempt < 8; attempt += 1) {
+    for (let attempt = 0; attempt < 16; attempt += 1) {
       if (isFinalStatus(current.status)) return ok(current)
-      await this.clock.sleep(400 + attempt * 200)
+      await this.clock.sleep(2500)
       const next = await this.gateway.getCharge(current.id)
       if (!next.ok) return next
       current = next.value
