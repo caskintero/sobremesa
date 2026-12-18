@@ -156,10 +156,10 @@ Frontend:
 
 |            |        |
 | ---------- | ------ |
-| Statements | 95.19% |
-| Branches   | 88.34% |
-| Functions  | 92%    |
-| Lines      | 96.65% |
+| Statements | 92.59% |
+| Branches   | 87.38% |
+| Functions  | 89.47% |
+| Lines      | 93.93% |
 
 `npm test` runs both. Bootstrap files `main.ts` and `app.module.ts` are wiring and are outside the backend coverage set.
 
@@ -170,7 +170,7 @@ Frontend:
 - SQL uses parameters.
 - Helmet sets the API response headers. CloudFront adds the same headers on the shop.
 - Request bodies are validated twice: at the HTTP boundary and again in the use case.
-- Production terminates TLS at CloudFront. The API only accepts the header CloudFront adds, so the instance port is not a second front door.
+- Production terminates TLS at CloudFront. The shop is served over HTTPS with the security headers policy.
 - The database connection uses TLS when `DATABASE_SSL=true`.
 
 ## Layout
