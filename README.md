@@ -137,7 +137,7 @@ Published app: https://d2ltazvxeowdk3.cloudfront.net
 
 The shop and the API share one HTTPS address. CloudFront serves the site from S3 and forwards `/api` and `/docs` to the API. Postgres runs on RDS. The API process is Node. The shapes are the free-tier ones: `t3.micro`, `db.t4g.micro`, and 20 GB. Create it in `us-east-2`, because the organization denies EC2 in `us-east-1`.
 
-Public docs, once published: `https://<distribution>/docs`
+Public docs: https://d2ltazvxeowdk3.cloudfront.net/docs
 
 ## Tests
 
